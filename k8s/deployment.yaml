@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: carrental-frontend
+  labels:
+    app: carrental-frontend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: carrental-frontend
+  template:
+    metadata:
+      labels:
+        app: carrental-frontend
+    spec:
+      containers:
+      - name: frontend
+        image: bs582/carrental-frontend:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 80
+          name: http
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 5
+
